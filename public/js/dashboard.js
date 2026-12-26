@@ -1,0 +1,111 @@
+const $ = id => document.getElementById(id);
+
+// Lesson pages will save: {done:{html:[1,2]}, days:["Thu Dec 24 2026"]}
+let data = {};
+try { data = JSON.parse(localStorage.getItem("devora_progress")) || {}; } catch (e) {}
+const done = data.done || {}, days = new Set(data.days || []);
+
+// file, icon, color, title, description
+const list = [
+  ["html", "fa-brands fa-html5", "#f97316", "HTML: HyperText Markup Language", "Build the structure of web pages."],
+  ["css", "fa-brands fa-css3-alt", "#3b82f6", "CSS: Cascading Style Sheets", "Style pages and fit them to any screen."],
+  ["js", "fa-brands fa-js", "#facc15", "JavaScript", "Make pages interactive."],
+  ["py", "fa-brands fa-python", "#8b5cf6", "Python", "Solve problems with readable code."],
+  ["bash", "fa-solid fa-terminal", "#c6f94f", "Bash: Bourne Again Shell", "Control your computer with commands."],
+  ["git", "fa-brands fa-git-alt", "#f05032", "Git", "Save and track versions of your code."],
+  ["deploy", "fa-solid fa-rocket", "#22d3ee", "Deployment", "Put your project online."]
+];
+const count = id => (done[id] || []).length;
+const nextUp = list.find(([id]) => count(id) < (["html", "css", "js", "py"].includes(id) ? 20 : 10)) || list[0];
+$("resume").href = nextUp[0] + ".html";
+$("current").textContent = nextUp[3].split(":")[0];
+const tips = ["Type the code yourself. Don’t just read it.", "Read the error message first.", "Practise a little every day.", "Break big problems into small steps.", "Save your work with Git."];
+$("tip").textContent = tips[new Date().getDate() % tips.length];
+$("courses").innerHTML = list.map(([id, icon, color, title, text]) =>
+  `<a class="course" href="${id}.html"><i class="${icon}" style="color:${color}" aria-hidden="true"></i><span><b>${title}</b><small>${text}</small></span></a>`).join("");
+
+// Help chat: title, keywords, answer
+const faq = [
+  ["Reset my password", "reset forgot password change lost", "1. Sign out.\n2. On the login screen, enter your email.\n3. Tap “Forgot password?”.\n4. Open the email link and choose a new password."],
+  ["Create an account", "create account sign up register new join", "On the login screen tap “Create one”, enter your email and a password of 8 or more characters, then confirm from your email."],
+  ["I didn’t get the email", "email link confirm verify verification received spam code", "Check spam and wait a few minutes. We send a link, not a code. If you already have an account, try logging in."],
+  ["I can’t log in", "login log signin cannot wrong error", "Check your email and password, and confirm your email first. You can also reset your password."],
+  ["Sign out", "sign out logout leave exit", "Tap the arrow icon at the top right."],
+  ["Where are the lessons?", "lesson course learn html css javascript python bash git deploy", "Tap “Lessons” in the bottom bar and pick a topic."],
+  ["My progress is missing", "progress missing lost phone saved", "Progress is saved on this device only. Another phone or cleared browser data starts fresh."],
+  ["Is it free?", "free price pay cost money", "Yes, Devora Lab is free."],
+  ["Quiz and Tutor", "quiz tutor ai test question chat", "Use the Quiz and Tutor buttons in the bottom bar. These are still being built."],
+  ["Delete my account", "delete remove account data privacy", "Email devora.lab.support@gmail.com from the address on your account."]
+];
+function bubble(text, mine) {
+  const d = document.createElement("div");
+  d.className = "msg" + (mine ? " mine" : "");
+  d.textContent = text;
+  $("chat").append(d);
+  return d;
+}
+function chips(items) {
+  const d = document.createElement("div");
+  d.className = "chips";
+  items.forEach(f => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = f[0];
+    b.onclick = () => { bubble(f[0], true); bubble(f[2]).scrollIntoView(); };
+    d.append(b);
+  });
+  $("chat").append(d);
+  d.scrollIntoView({ block: "nearest" });
+}
+$("ask").onsubmit = e => {
+  e.preventDefault();
+  const text = $("q").value.trim();
+  if (!text) return;
+  $("q").value = "";
+  bubble(text, true);
+  const words = text.toLowerCase().split(/\W+/).filter(w => w.length > 2);
+  const found = faq.map(f => [words.filter(w => f[1].split(" ").some(k => k === w || (k.length > 3 && w.startsWith(k)))).length, f])
+    .filter(x => x[0]).sort((x, y) => y[0] - x[0]).map(x => x[1]);
+  bubble(found.length ? found[0][2] : "I don’t have that answer yet. Try one of these, or email devora.lab.support@gmail.com.");
+  chips(found.length ? found.slice(1, 4) : faq.slice(0, 4));
+};
+bubble("Hi! How can I help you?");
+chips(faq.slice(0, 5));
+$("me").onclick = () => $("card").hidden = !$("card").hidden;
+
+const views = ["home", "lessons", "terms", "contact", "support"];
+function setMenu(open) {
+  $("menu").hidden = !open;
+  $("burger").setAttribute("aria-expanded", open);
+}
+function show() {
+  const view = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  views.forEach(v => $(v).hidden = v !== view);
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + view));
+  document.body.classList.toggle("overlay", ["terms", "contact", "support"].includes(view));
+  $("home").hidden = view !== "home";
+  setMenu(false);
+  scrollTo(0, 0);
+}
+$("burger").onclick = () => setMenu($("menu").hidden);
+addEventListener("click", e => { if (!e.target.closest("#menu, #burger")) setMenu(false); });
+addEventListener("hashchange", show);
+show();
+
+// Send logged-out visitors to the login page
+const storage = {
+  getItem: k => sessionStorage.getItem(k) || localStorage.getItem(k),
+  setItem: (k, v) => (localStorage.getItem("remember") === "no" ? sessionStorage : localStorage).setItem(k, v),
+  removeItem: k => { localStorage.removeItem(k); sessionStorage.removeItem(k); }
+};
+let db = null;
+try { db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storage } }); } catch (e) { console.error(e); }
+const toLogin = () => location.replace("login.html");
+if (!db) toLogin();
+else db.auth.getSession().then(({ data: { session } }) => {
+  if (!session) return toLogin();
+  const u = session.user;
+  $("name").textContent = $("pname").textContent = u.user_metadata.full_name || u.email.split("@")[0];
+  $("pmail").textContent = u.email;
+});
+$("out").onclick = async () => { if (db) await db.auth.signOut(); toLogin(); };

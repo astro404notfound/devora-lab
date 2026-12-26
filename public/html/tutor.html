@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tutor | Devora Lab</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../css/tutor.css">
+</head>
+<body>
+<header><a href="dashboard.html" aria-label="Back"><i class="fa-solid fa-arrow-left"></i></a><i class="fa-solid fa-robot bot"></i><div><b id="title">New chat</b><small>Devora Tutor</small></div><button id="new" aria-label="New chat"><i class="fa-solid fa-pen-to-square"></i></button><button id="hist" aria-label="Chat history"><i class="fa-solid fa-clock-rotate-left"></i></button><button id="clear" aria-label="Clear chat"><i class="fa-solid fa-trash-can"></i></button></header>
+<div id="credit"><span id="left"></span><progress id="bar" max="10"></progress></div>
+<aside id="drawer" hidden></aside>
+<main id="log" role="log" aria-live="polite">
+<div id="welcome"><i class="fa-solid fa-wand-magic-sparkles"></i><h1>What are we learning?</h1>
+<div class="chips"><button>Explain HTML tags</button><button>How do I centre a div?</button><button>What is a Python loop?</button><button>Help me with Git</button></div></div>
+</main>
+<form id="form"><textarea id="q" rows="1" maxlength="1000" placeholder="Ask a coding question…" aria-label="Your question"></textarea><button id="send" aria-label="Send"><i class="fa-solid fa-arrow-up"></i></button></form>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/tutor.js"></script>
+</body>
+</html>

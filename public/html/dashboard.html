@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08080f">
+<title>Home | Devora Lab</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<main>
+<header><div class="logo"><i class="fa-solid fa-code"></i> Devora <span>Lab</span></div><div class="top"><button id="me" aria-label="Profile"><i class="fa-solid fa-user"></i></button><button id="out" aria-label="Sign out"><i class="fa-solid fa-right-from-bracket"></i></button></div></header>
+<div id="card" hidden><b id="pname">Builder</b><small id="pmail">Preview mode</small></div>
+<div id="home">
+<p class="hi">Hello, <span id="name">Builder</span> 👤</p>
+<h1 class="big">Learn.<br>Build.<br><em>Ship.</em></h1>
+<div class="code" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><pre><b>const</b> you = <u>"builder"</u>;
+you.learn().build().ship();<span class="cur"></span></pre></div>
+<p class="lead">Go from your first line of code to a project live on the internet.</p>
+<a class="go" href="#lessons">Start learning →</a>
+<a class="next" id="resume"><i class="fa-solid fa-play"></i><span><small>CONTINUE LEARNING</small><b id="current"></b></span></a>
+<div class="tip"><i class="fa-solid fa-lightbulb"></i><span><small>TIP OF THE DAY</small><b id="tip"></b></span></div>
+<section class="steps">
+<div><i class="fa-solid fa-book-open"></i><b>Learn</b><small>Short lessons</small></div>
+<div><i class="fa-solid fa-code"></i><b>Build</b><small>Real projects</small></div>
+<div><i class="fa-solid fa-rocket"></i><b>Ship</b><small>Go live</small></div>
+</section>
+</div>
+<div id="lessons" hidden><h1>Lessons</h1><section id="courses"></section></div>
+<div id="terms" class="full" hidden><header class="bar"><a href="#home" aria-label="Back"><i class="fa-solid fa-arrow-left"></i></a><b>Terms &amp; Conditions</b></header><div class="scroll"><section class="box"><h2><i class="fa-solid fa-graduation-cap"></i>Using Devora Lab</h2><p>A free learning app by Astro Tech &amp; Design. Use it lawfully and respectfully.</p></section><section class="box"><h2><i class="fa-solid fa-user-lock"></i>Your account</h2><p>Keep your password private. You are responsible for activity on your account.</p></section><section class="box"><h2><i class="fa-solid fa-database"></i>Your data</h2><p>Your email is used to sign you in. Learning progress is saved on your device.</p></section><section class="box"><h2><i class="fa-solid fa-ban"></i>Not allowed</h2><p>Don’t try to break, overload or misuse the app or other people’s accounts.</p></section><section class="box"><h2><i class="fa-solid fa-circle-info"></i>Changes</h2><p>Content is provided as it is. The app and these terms may change.</p></section></div></div>
+<div id="contact" class="full" hidden><header class="bar"><a href="#home" aria-label="Back"><i class="fa-solid fa-arrow-left"></i></a><b>Contact</b></header><div class="scroll fill"><div class="center"><i class="fa-solid fa-paper-plane"></i><h1>Let’s talk</h1><p>Questions, ideas or problems? We’d like to hear from you.</p></div><a class="row" href="mailto:devora.lab.support@gmail.com"><i class="fa-solid fa-envelope"></i><span><b>Email us</b><small>devora.lab.support@gmail.com</small></span></a><a class="row" href="mailto:devora.lab.support@gmail.com?subject=Bug%20report"><i class="fa-solid fa-bug"></i><span><b>Report a bug</b><small>Tell us what went wrong</small></span></a><a class="row" href="mailto:devora.lab.support@gmail.com?subject=Idea"><i class="fa-solid fa-lightbulb"></i><span><b>Suggest an idea</b><small>Help shape Devora Lab</small></span></a><a class="row" href="#support"><i class="fa-solid fa-comments"></i><span><b>Help chat</b><small>Get quick answers</small></span></a></div></div>
+<div id="support" class="full" hidden><header class="bar"><a href="#home" aria-label="Back"><i class="fa-solid fa-arrow-left"></i></a><b>Help &amp; Support</b></header><div class="scroll" id="chat" role="log"></div><form id="ask"><input id="q" placeholder="Ask about the app…" aria-label="Your question" autocomplete="off" required><button aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button></form></div>
+</main>
+<div id="menu" hidden><a href="#terms"><i class="fa-solid fa-file-contract"></i>Terms &amp; Conditions</a><a href="#contact"><i class="fa-solid fa-envelope"></i>Contact</a><a href="#support"><i class="fa-solid fa-life-ring"></i>Support</a></div>
+<nav>
+<a href="#home"><i class="fa-solid fa-house"></i>Home</a>
+<a href="#lessons"><i class="fa-solid fa-book-open"></i>Lessons</a>
+<button id="burger" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+<a href="quiz.html"><i class="fa-solid fa-circle-question"></i>Quiz</a>
+<a href="tutor.html"><i class="fa-solid fa-robot"></i>Tutor</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

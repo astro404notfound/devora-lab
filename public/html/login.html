@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in | Devora Lab</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+<div class="brand">Devora <span>Lab</span></div>
+<main class="card">
+<h1 id="title">Welcome back</h1>
+<p class="sub" id="sub">Log in to continue your journey.</p>
+<div id="extra">
+<div class="row social"><button type="button" data-p="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</button><button type="button" data-p="google"><i class="fa-brands fa-google" aria-hidden="true"></i> Google</button></div>
+<p class="or">OR CONTINUE WITH EMAIL</p>
+</div>
+<form id="form">
+<div id="emailBox"><label for="email">Email address</label>
+<div class="field"><i class="fa-regular fa-envelope" aria-hidden="true"></i><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></div></div>
+<div class="row"><label for="pass">Password</label><button type="button" id="forgot" class="link">Forgot password?</button></div>
+<div class="field"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="pass" type="password" autocomplete="current-password" minlength="8" required><button type="button" id="eye" aria-label="Show password"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></div>
+<div id="againBox" hidden><label for="again">Confirm password</label>
+<div class="field"><i class="fa-solid fa-lock" aria-hidden="true"></i><input id="again" type="password" autocomplete="new-password"></div></div>
+<div class="row"><label><input type="checkbox" id="remember" checked> Remember me</label></div>
+<button id="go">Log in →</button>
+</form>
+<button type="button" id="swap" class="link">Don’t have an account? Create one</button>
+<p id="msg" role="status"></p>
+</main>
+<small>© 2026 Devora Lab · From Astro Tech &amp; Design</small>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/login.js"></script>
+</body>
+</html>

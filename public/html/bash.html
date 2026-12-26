@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bash | Devora Lab</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../css/bash.css">
+</head>
+<body><a class="btn" href="dashboard.html#lessons"><i class="fa-solid fa-arrow-left"></i> Lessons</a>
+<header class="hero"><i class="fa-solid fa-terminal"></i><h1>Bash</h1><p>Termux, 100 essential commands and Linux.</p><progress id="bar" max="10"></progress><small id="count"></small></header>
+<div class="path"><details data-n="★" open><summary>Start here: Get Termux</summary><ol>
+<li>Open <a href="https://f-droid.org/packages/com.termux/">Termux on F-Droid</a>.</li><li>Tap <b>Download APK</b> (or install through the F-Droid app).</li><li>Open the file and allow your browser to install it.</li><li>Open Termux and run <code>pkg update && pkg upgrade</code></li></ol><p>Use the F-Droid version for these lessons. Don’t mix apps from different sources.</p></details></div>
+<h2>100 commands</h2><input id="q" type="search" placeholder="Search commands…" aria-label="Search commands"><div id="list" class="path" style="margin-top:14px"></div>
+<h2>Practice</h2><textarea id="code" spellcheck="false">mkdir site
+cd site
+echo hello > a.txt
+cat a.txt</textarea><button id="run" class="main">▷ Run</button><pre id="out">Tap Run.</pre>
+<h2>Next: try a Linux OS</h2>
+<div class="linux"><details><summary>Linux Mint</summary><p>Familiar desktop, a good first Linux on a laptop.</p></details>
+<details><summary>Ubuntu</summary><p>Popular, with plenty of guides and a common server system.</p></details>
+<details><summary>Debian</summary><p>Stable and widely used on servers.</p></details>
+</div>
+<details><summary>No laptop yet?</summary><p>In Termux run <code>pkg install proot-distro</code> then <code>proot-distro install debian</code>. This downloads a lot of data.</p></details>
+<p>Back up your files before installing any operating system.</p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/bash.js"></script></body></html>

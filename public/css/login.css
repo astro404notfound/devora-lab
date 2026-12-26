@@ -1,0 +1,24 @@
+#swap{display:block;margin:16px auto 0;color:#c6f94f}
+.brand{font-size:2.2rem;font-weight:800}.brand span{color:#8b5cf6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:20px 14px;background:radial-gradient(circle at 90% 20%,#2a1466 0,transparent 55%),#04030b;color:#f5f5fa;font:15px/1.5 system-ui,sans-serif}
+a{color:#a78bfa}
+.card{width:100%;max-width:420px;background:#090716;border:1px solid #302a55;border-radius:18px;padding:28px 22px}
+h1{margin:0;text-align:center;font-size:2rem}
+.sub{text-align:center;color:#a9a9bd;margin:6px 0 22px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+input:not([type=checkbox]){width:100%;margin:6px 0 16px;padding:14px;border-radius:10px;border:1px solid #38325c;background:#0d0b1d;color:inherit;font:inherit}
+input:focus{outline:2px solid #8b5cf6;box-shadow:0 0 18px #8b5cf688}
+input[type=checkbox]{accent-color:#c6f94f;width:18px;height:18px;vertical-align:middle}
+button{font:600 1rem system-ui,sans-serif;cursor:pointer;border-radius:10px;border:1px solid #38325c;background:none;color:inherit;padding:13px}
+.social button{flex:1}
+.or{text-align:center;color:#a9a9bd;font-size:.75rem;margin:20px 0}
+#go{width:100%;margin-top:18px;background:#c6f94f;border-color:#c6f94f;color:#0b0b12}
+.link{border:0;padding:0;font-size:.95rem;font-weight:400;text-decoration:underline}
+#forgot{color:#a78bfa}
+button:disabled{opacity:.5}
+button:focus-visible{outline:3px solid #c6f94f;outline-offset:2px}
+#msg{min-height:1.5em;text-align:center;color:#c4a5ff;margin:12px 0 0}
+[hidden]{display:none!important}
+.field{position:relative}.field>i{position:absolute;left:14px;top:50%;transform:translateY(calc(-50% - 5px));color:#a9a9bd;pointer-events:none}.field input:not([type=checkbox]){padding-left:44px}
+#eye{position:absolute;right:4px;top:50%;transform:translateY(calc(-50% - 5px));border:0;padding:10px;color:#a9a9bd}#pass{padding-right:50px!important}

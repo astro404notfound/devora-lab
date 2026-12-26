@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python | Devora Lab</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../css/py.css">
+</head>
+<body>
+<div id="list"><a class="btn" href="dashboard.html#lessons"><i class="fa-solid fa-arrow-left"></i> Lessons</a>
+<header class="hero"><i class="fa-brands fa-python"></i><h1>Python</h1><p>Readable code<br>For apps, data and automation.</p><progress id="bar" max="20"></progress><small id="count"></small></header>
+<h2>Topics</h2><div id="grid"></div></div>
+<div id="lesson" hidden>
+<button id="back">← Topics</button>
+<h1 id="name"></h1><p id="about"></p>
+<textarea id="code" spellcheck="false" aria-label="Code editor"></textarea>
+<button id="run" class="main">▷ Run</button><button id="done">✓ Mark as done</button>
+<pre id="out" aria-live="polite">Tap Run to see the output.</pre>
+<button id="tweak" class="main"></button><a class="btn" id="ask">💬 Ask the Tutor</a>
+<div id="more" hidden></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/py.js"></script>
+</body>
+</html>
