@@ -133,3 +133,16 @@ $("clear").onclick = () => { if (busy || !chat) return; chats = chats.filter(c =
 // A lesson page can pass a question in the address
 const asked = new URLSearchParams(location.search).get("q");
 if (asked) $("q").value = asked.slice(0, 1000);
+
+// Show the real count from the database
+async function syncCredits() {
+  if (!db) return;
+  const day = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10); // 6am in Lesotho
+  const { data, error } = await db.from("ai_usage").select("n").eq("day", day);
+  if (error) return;
+  save("devora_credits", { day: today(), n: data[0] ? data[0].n : 0 });
+  credits();
+}
+syncCredits();
+$("form").addEventListener("submit", () => setTimeout(syncCredits, 5000));
+document.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => setTimeout(syncCredits, 5000)));
