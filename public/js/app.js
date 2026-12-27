@@ -21,3 +21,24 @@
     addEventListener("popstate", () => { if (!lesson.hidden) document.getElementById("back").click(); });
   }
 })();
+
+// App-style Back: Home, then tabs, then lesson pages
+(() => {
+  const info = url => {
+    const u = new URL(url, location.href);
+    const page = u.pathname.split("/").pop().replace(".html", "");
+    const view = page === "dashboard" ? (u.hash || "#home") : "";
+    const level = view === "#home" ? 0 : u.searchParams.has("q") ? 3 : ["dashboard", "quiz", "tutor", "login"].includes(page) ? 1 : 2;
+    return { id: page + view, level };
+  };
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href]");
+    if (!a || a.target || e.defaultPrevented) return;
+    const url = new URL(a.href);
+    if (url.origin !== location.origin) return;
+    const to = info(url), from = info(location.href);
+    const old = window.navigation?.entries().slice(0, navigation.currentEntry.index).reverse().find(x => info(x.url).id === to.id);
+    if (old && to.level < from.level) { e.preventDefault(); navigation.traverseTo(old.key); }
+    else if (to.level <= from.level) { e.preventDefault(); location.replace(url.href); }
+  });
+})();
