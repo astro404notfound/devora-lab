@@ -42,3 +42,13 @@
     else if (to.level <= from.level) { e.preventDefault(); location.replace(url.href); }
   });
 })();
+
+// Stay on Home when swiping back
+(() => {
+  if (!/\/dashboard(\.html)?$/.test(location.pathname)) return;
+  const atHome = () => !location.hash || location.hash === "#home";
+  const guard = () => { if (atHome() && !history.state?.guard) history.pushState({ guard: true }, ""); };
+  addEventListener("pointerup", () => setTimeout(guard, 0));
+  addEventListener("popstate", guard);
+  guard();
+})();
