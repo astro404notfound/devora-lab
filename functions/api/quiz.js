@@ -39,7 +39,7 @@ export async function onRequestPost({ request, env }) {
     if (!valid(questions)) return json({ error: "Bad quiz, try again" }, 502);
   }
   const taken = await rpc("quiz_take", { p_secret: env.QUIZ_SECRET, p_topic: topic, p_questions: questions });
-  if (!taken.ok) return json({ error: "Could not save quiz " + taken.status }, 500);
+  if (!taken.ok) return json({ error: "Could not save quiz " + taken.status + " " + (env.QUIZ_SECRET ? "" : "(QUIZ_SECRET missing) ") + (await taken.text()).slice(0, 150) }, 500);
   const out = await taken.json();
   return out ? json(out) : json({ error: "Daily limit reached" }, 429);
 }
