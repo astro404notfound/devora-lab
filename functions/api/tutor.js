@@ -13,7 +13,7 @@ export async function onRequestPost({ request, env }) {
   } catch (e) { return json({ error: "Bad request" }, 400); }
   if (!contents.length) return json({ error: "Bad request" }, 400);
 
-  const credit = await fetch(env.SUPABASE_URL + "/rest/v1/rpc/use_credit", { method: "POST", headers, body: "{}" });
+  const credit = await fetch(env.SUPABASE_URL + "/rest/v1/rpc/use_ai_credit", { method: "POST", headers, body: "{}" });
   if (!credit.ok) return json({ error: "Credit check failed: " + credit.status + " " + (await credit.text()).slice(0, 150) }, 500);
   const remaining = await credit.json();
   if (remaining < 0) return json({ error: "Daily limit" }, 429);
