@@ -106,7 +106,7 @@ async function ask(message) {
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + data.session.access_token },
         body: JSON.stringify({ messages: chat.msgs.slice(-5) })
       });
-      if (!res.ok) throw new Error(res.status);
+      if (!res.ok) throw new Error(res.status + " " + ((await res.json().catch(() => ({}))).error || ""));
       answer = await res.json();
     }
     wait.remove();
@@ -117,7 +117,7 @@ async function ask(message) {
     chats = chats.slice(0, 20);
     save("devora_chats", chats);
   } catch (e) {
-    wait.textContent = e.message === "429" ? "Daily limit reached. It resets at 6am." : "The tutor isn’t available right now.";
+    wait.textContent = e.message.startsWith("429") ? "Daily limit reached. It resets at 6am." : "Tutor error: " + e.message;
     chat.msgs.pop();
   }
   busy = false;
