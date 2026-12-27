@@ -1,11 +1,13 @@
-import { onRequestPost } from "../functions/api/tutor.js";
+import { onRequestPost as tutor } from "../functions/api/tutor.js";
+import { onRequestPost as quiz } from "../functions/api/quiz.js";
+
+const routes = { "/api/tutor": tutor, "/api/quiz": quiz };
 
 export default {
   fetch(request, env) {
-    if (new URL(request.url).pathname === "/api/tutor") {
-      if (request.method !== "POST") return new Response("Not allowed", { status: 405 });
-      return onRequestPost({ request, env });
-    }
-    return env.ASSETS.fetch(request);
+    const handler = routes[new URL(request.url).pathname];
+    if (!handler) return env.ASSETS.fetch(request);
+    if (request.method !== "POST") return new Response("Not allowed", { status: 405 });
+    return handler({ request, env });
   }
 };
