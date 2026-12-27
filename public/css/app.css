@@ -1,0 +1,12 @@
+/* App feel */
+@view-transition { navigation: auto; }
+html, body { overscroll-behavior: none; }
+body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+input, textarea, pre, code, .msg { -webkit-user-select: text; user-select: text; }
+a, button, summary { touch-action: manipulation; }
+::-webkit-scrollbar { display: none; }
+body.has-tabs { padding-bottom: calc(100px + env(safe-area-inset-bottom)) !important; }
+#tabs-app { position: fixed; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); max-width: 440px; margin: auto; display: flex; padding: 8px; border-radius: 28px; border: 1px solid #ffffff26; background: #1a1a2ee6; backdrop-filter: blur(16px); box-shadow: 0 10px 30px #0009; z-index: 10; }
+#tabs-app a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 0; font: 700 .75rem system-ui, sans-serif; color: #a9a9bd; text-decoration: none; }
+#tabs-app i { font-size: 1.2rem; }
+#tabs-app a.on { color: #c6f94f; }
