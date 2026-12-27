@@ -2,10 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quiz | Devora Lab</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="../css/quiz.css"></head><body>
-<a href="dashboard.html">← Dashboard</a>
+<a class="back" href="dashboard.html"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
 <section id="pick"><header class="hero"><i class="fa-solid fa-brain"></i><h1>Quiz Arena</h1><p>Test yourself. Earn XP.</p></header><small id="left"></small><div id="topics"></div></section>
-<section id="quiz" hidden><h1 id="topic"></h1><small id="num"></small><progress id="step" max="5"></progress><h2 id="q"></h2><div id="opts"></div><p id="why" hidden></p><button id="next" class="main" hidden>Next →</button></section>
+<section id="quiz" hidden><div class="top"><h1 id="topic"></h1><small id="num"></small></div><progress id="step" max="5"></progress><div id="q"></div><div id="opts"></div><p id="why" hidden></p><button id="next" class="main" hidden>Next →</button></section>
 <section id="end" hidden><div id="score"></div><p id="msg" style="text-align:center"></p><button id="again" class="main">Another quiz</button></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="../js/config.js"></script>
 <script src="../js/quiz.js"></script></body></html>

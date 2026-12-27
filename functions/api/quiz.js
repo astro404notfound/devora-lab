@@ -31,7 +31,7 @@ export async function onRequestPost({ request, env }) {
         model: env.GROQ_MODEL || "openai/gpt-oss-120b",
         reasoning_effort: "low",
         response_format: { type: "json_object" },
-        messages: [{ role: "user", content: `Write 5 beginner ${topic} multiple-choice questions (set ${next.slot} of 5, avoid the most obvious ones). Reply only as JSON: {"questions":[{"q":string,"options":[4 strings],"answer":index 0-3,"why":short explanation}]}` }]
+        messages: [{ role: "user", content: `Write 5 beginner ${topic} multiple-choice questions (set ${next.slot} of 5, avoid the most obvious ones). Wrap all code in backticks, and put multi-line code in triple backticks. Reply only as JSON: {"questions":[{"q":string,"options":[4 strings],"answer":index 0-3,"why":short explanation}]}` }]
       })
     });
     if (!res.ok) { console.log("Groq", res.status, await res.text()); return json({ error: "Quiz maker unavailable" }, 502); }
@@ -39,7 +39,7 @@ export async function onRequestPost({ request, env }) {
     if (!valid(questions)) return json({ error: "Bad quiz, try again" }, 502);
   }
   const taken = await rpc("quiz_take", { p_secret: env.QUIZ_SECRET, p_topic: topic, p_questions: questions });
-  if (!taken.ok) return json({ error: "Could not save quiz " + taken.status + " " + (env.QUIZ_SECRET ? "" : "(QUIZ_SECRET missing) ") + (await taken.text()).slice(0, 150) }, 500);
+  if (!taken.ok) return json({ error: "Could not save quiz " + taken.status }, 500);
   const out = await taken.json();
   return out ? json(out) : json({ error: "Daily limit reached" }, 429);
 }

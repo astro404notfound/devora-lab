@@ -17,3 +17,14 @@ button{font:600 1rem system-ui,sans-serif;color:inherit;background:#12121d;borde
 #score{width:180px;height:180px;margin:40px auto 20px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#08080f 62%,transparent 63%),conic-gradient(#c6f94f var(--p,0%),#27273a 0)}
 @keyframes float{50%{transform:translateY(-7px)}}@keyframes up{from{opacity:0;transform:translateY(14px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.back{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:30px;border:1px solid #38325c;background:#12121dcc;color:#f5f5fa;text-decoration:none;font-weight:700}
+.back:active{background:#c6f94f;color:#08080f}
+.top{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.top h1{font-size:1.3rem}.top small{background:#2a1466;color:#fff;padding:5px 12px;border-radius:20px}
+progress{appearance:none;border:0;border-radius:8px;overflow:hidden;background:#27273a}progress::-webkit-progress-bar{background:#27273a}progress::-webkit-progress-value{background:linear-gradient(90deg,#8b5cf6,#c6f94f)}
+#q{margin:18px 0;padding:22px 18px;border-radius:22px;border:1px solid #8b5cf6;background:linear-gradient(150deg,#1d1542,#10101a);box-shadow:0 0 30px #8b5cf633;font-size:1.15rem;font-weight:700}
+#opts button{display:flex;gap:12px;align-items:center}#opts button>b{flex:0 0 32px;height:32px;line-height:32px;text-align:center;border-radius:10px;background:#2a1466}
+#opts button>span{flex:1;min-width:0;overflow-wrap:anywhere}#opts button:disabled{color:#f5f5fa}
+code{font:.95em ui-monospace,monospace;background:#000;border-radius:6px;padding:2px 6px}
+pre{margin:12px 0 0;padding:12px;background:#000;border-radius:12px;overflow-x:auto;text-align:left;font-weight:400;font-size:.85rem}pre code{padding:0;white-space:pre}
+.hljs-tag,.hljs-keyword{color:#c4a5ff}.hljs-name,.hljs-selector-tag{color:#ff7ab2}.hljs-string{color:#c6f94f}.hljs-attr,.hljs-attribute{color:#7dd3fc}.hljs-number{color:#fbbf24}.hljs-comment{color:#7c7c96}.hljs-title{color:#60a5fa}
