@@ -131,47 +131,6 @@
   };
 })();
 
-// AI code help
-(() => {
-  const code = document.getElementById("code"), run = document.getElementById("run"), out = document.getElementById("out");
-  if (window.aiHelpOn || !code || !run || !window.supabase || typeof SUPABASE_URL !== "string") return;
-  const storage = {
-    getItem: k => sessionStorage.getItem(k) || localStorage.getItem(k),
-    setItem: (k, v) => (localStorage.getItem("remember") === "no" ? sessionStorage : localStorage).setItem(k, v),
-    removeItem: k => { localStorage.removeItem(k); sessionStorage.removeItem(k); }
-  };
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storage } });
-  window.aiHelpOn = true; const btn = document.createElement("button"), box = document.createElement("div");
-  btn.type = "button"; box.id = "ai-help"; box.id = "ai-help";
-  btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> AI help';
-  box.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;background:#1a1a2e;border:1px solid #8b5cf6;border-radius:14px;padding:14px;margin:10px 0";
-  box.hidden = true;
-  document.getElementById("done").after(btn); document.getElementById("ask").after(box);
-  const clear = () => { box.hidden = true; };
-  code.addEventListener("input", clear);
-  document.getElementById("back")?.addEventListener("click", clear);
-  btn.onclick = async () => {
-    btn.disabled = true;
-    box.hidden = false;
-    box.textContent = "Checking your code…";
-    try {
-      const session = (await db.auth.getSession()).data.session;
-      if (!session) throw new Error("Please sign in first.");
-      const output = out && out.tagName === "PRE" ? out.textContent.slice(-200) : "";
-      const text = `Explain any error in my code simply and show a fix. If it is correct, suggest one improvement.\nPage: ${document.title}\nCode:\n${code.value.slice(0, 600)}\nOutput:\n${output}`;
-      const res = await fetch("/api/tutor", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
-        body: JSON.stringify({ messages: [{ mine: true, text }] })
-      });
-      if (res.status === 429) throw new Error("No AI messages left today. They reset at 6am.");
-      if (!res.ok) throw new Error("AI help isn’t available right now.");
-      box.textContent = (await res.json()).reply;
-    } catch (e) { box.textContent = e.message; }
-    btn.disabled = false;
-  };
-})();
-
 // Make sure the formatter is loaded
 if (document.getElementById("more") || document.getElementById("log")) {
   if (!document.querySelector('script[src*="format.js"]')) {
