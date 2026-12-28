@@ -1,12 +1,20 @@
 const json = (b, status = 200) => Response.json(b, { status });
 const TYPES = ["html", "css", "js", "python", "command"];
-const str = v => typeof v === "string" && v.length > 0 && v.length < 600;
-function valid(list) {
-  return Array.isArray(list) && list.length === 5 && list.every((c, i) => c && c.type === TYPES[i] && str(c.title) && str(c.task) && (
-    c.type === "html" ? str(c.selector) :
-    c.type === "css" ? str(c.selector) && str(c.property) && str(c.value) && str(c.starter) :
-    c.type === "js" ? str(c.solution) :
-    c.type === "python" ? str(c.starter) && str(c.answer) : str(c.answer)));
+const need = { html: ["selector"], css: ["starter", "selector", "property", "value"], js: ["solution"], python: ["starter", "answer"], command: ["answer"] };
+function tidy(list) {
+  if (!Array.isArray(list)) return "no list";
+  const out = [];
+  for (const type of TYPES) {
+    const c = list.find(x => x && String(x.type).toLowerCase() === type) || list[TYPES.indexOf(type)];
+    if (!c) return "missing " + type;
+    const item = { type };
+    for (const key of ["title", "task", ...need[type]]) {
+      item[key] = typeof c[key] === "number" ? String(c[key]) : c[key];
+      if (typeof item[key] !== "string" || !item[key] || item[key].length > 2000) return type + " " + key;
+    }
+    out.push(item);
+  }
+  return out;
 }
 
 export async function onRequestPost({ request, env }) {
@@ -41,7 +49,9 @@ export async function onRequestPost({ request, env }) {
   if (!res.ok) { console.log("Groq", res.status, await res.text()); return json({ error: "Challenge maker unavailable" }, 502); }
   let items;
   try { items = JSON.parse((await res.json()).choices[0].message.content).items; } catch (e) {}
-  if (!valid(items)) return json({ error: "Bad challenges, try again" }, 502);
+  const clean = tidy(items);
+  if (!Array.isArray(clean)) return json({ error: "Bad challenges: " + clean }, 502);
+  items = clean;
   const saved = await rpc("save_challenges", { p_secret: env.QUIZ_SECRET, p_items: items });
   if (!saved.ok) return json({ error: "Could not save challenges " + saved.status }, 500);
   return json(await saved.json());
