@@ -1,0 +1,10 @@
+.md { font: 15px/1.65 system-ui, sans-serif; text-align: left; overflow-wrap: anywhere; }
+.md h3 { margin: 14px 0 6px; font-size: 1.05rem; color: #c6f94f; }
+.md p { margin: 8px 0; color: inherit; }
+.md ul, .md ol { margin: 8px 0; padding-left: 22px; }
+.md strong { color: #c4a5ff; }
+.md code { font: .9em ui-monospace, monospace; background: #000; border-radius: 6px; padding: 2px 5px; user-select: text; }
+.md pre { margin: 10px 0; padding: 12px; background: #05040c; border: 1px solid #38325c; border-radius: 12px; overflow-x: auto; }
+.md pre code { padding: 0; background: none; white-space: pre; overflow-wrap: normal; }
+.hljs-tag, .hljs-keyword { color: #c4a5ff; } .hljs-name, .hljs-selector-tag { color: #ff7ab2; } .hljs-string { color: #c6f94f; }
+.hljs-attr, .hljs-attribute { color: #7dd3fc; } .hljs-number { color: #fbbf24; } .hljs-comment { color: #7c7c96; } .hljs-title { color: #60a5fa; }

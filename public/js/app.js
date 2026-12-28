@@ -101,7 +101,7 @@
   };
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storage } });
   const btn = document.createElement("button"), box = document.createElement("div");
-  btn.type = "button";
+  btn.type = "button"; box.id = "ai-help";
   btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> AI help';
   box.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;background:#1a1a2e;border:1px solid #8b5cf6;border-radius:14px;padding:14px;margin:10px 0";
   box.hidden = true;
@@ -125,7 +125,7 @@
       });
       if (res.status === 429) throw new Error("No AI messages left today. They reset at 6am.");
       if (!res.ok) throw new Error("AI help isn’t available right now.");
-      box.textContent = (await res.json()).reply.replace(/```\w*\n?/g, "");
+      box.textContent = (await res.json()).reply;
     } catch (e) { box.textContent = e.message; }
     btn.disabled = false;
   };
@@ -142,7 +142,7 @@
   };
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storage } });
   const btn = document.createElement("button"), box = document.createElement("div");
-  btn.type = "button";
+  btn.type = "button"; box.id = "ai-help";
   btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> AI help';
   box.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;background:#1a1a2e;border:1px solid #8b5cf6;border-radius:14px;padding:14px;margin:10px 0";
   box.hidden = true;
@@ -166,7 +166,7 @@
       });
       if (res.status === 429) throw new Error("No AI messages left today. They reset at 6am.");
       if (!res.ok) throw new Error("AI help isn’t available right now.");
-      box.textContent = (await res.json()).reply.replace(/```\w*\n?/g, "");
+      box.textContent = (await res.json()).reply;
     } catch (e) { box.textContent = e.message; }
     btn.disabled = false;
   };
