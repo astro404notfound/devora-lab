@@ -105,7 +105,7 @@
   btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> AI help';
   box.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;background:#1a1a2e;border:1px solid #8b5cf6;border-radius:14px;padding:14px;margin:10px 0";
   box.hidden = true;
-  /* AI help button removed */
+  document.getElementById("done").after(btn); document.getElementById("ask").after(box);
   const clear = () => { box.hidden = true; };
   code.addEventListener("input", clear);
   document.getElementById("back")?.addEventListener("click", clear);
@@ -146,7 +146,7 @@
   btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> AI help';
   box.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;background:#1a1a2e;border:1px solid #8b5cf6;border-radius:14px;padding:14px;margin:10px 0";
   box.hidden = true;
-  /* AI help button removed */
+  document.getElementById("done").after(btn); document.getElementById("ask").after(box);
   const clear = () => { box.hidden = true; };
   code.addEventListener("input", clear);
   document.getElementById("back")?.addEventListener("click", clear);
