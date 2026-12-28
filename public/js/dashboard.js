@@ -136,3 +136,32 @@ $("out").onclick = async () => { if (db) await db.auth.signOut(); toLogin(); };
   const home = document.getElementById("home");
   home?.insertBefore(row, home.querySelector("#resume"));
 })();
+
+// Levels and badges
+(() => {
+  let p = {};
+  try { p = JSON.parse(localStorage.getItem("devora_progress")) || {}; } catch (e) {}
+  const done = p.done || {}, count = k => (done[k] || []).length;
+  const xp = Object.values(done).reduce((n, a) => n + a.length, 0) * 20 + (p.xp || 0);
+  const level = Math.floor(xp / 100) + 1;
+  const badges = [
+    ["HTML Builder", "fa-brands fa-html5", "#f97316", count("html") >= 20, "Finish 20 HTML topics"],
+    ["CSS Stylist", "fa-brands fa-css3-alt", "#3b82f6", count("css") >= 20, "Finish 20 CSS topics"],
+    ["JS Wizard", "fa-brands fa-js", "#facc15", count("js") >= 20, "Finish 20 JavaScript topics"],
+    ["Pythonista", "fa-brands fa-python", "#8b5cf6", count("py") >= 20, "Finish 20 Python topics"],
+    ["Shell Pro", "fa-solid fa-terminal", "#c6f94f", count("bash") >= 10, "Finish 10 Bash sets"],
+    ["Git Hero", "fa-brands fa-git-alt", "#f05032", count("git") >= 10, "Finish 10 Git steps"],
+    ["Shipper", "fa-solid fa-rocket", "#22d3ee", count("deploy") >= 10, "Finish 10 Deployment steps"],
+    ["Quiz Starter", "fa-solid fa-brain", "#f472b6", (p.xp || 0) >= 50, "Earn 50 quiz XP"]
+  ];
+  const box = document.createElement("div");
+  box.style.cssText = "background:#12121d;border:1px solid #8b5cf6;border-radius:18px;padding:16px;margin:14px 0";
+  box.innerHTML = `<b>Level ${level}</b> <span style="float:right;color:#a9a9bd">${xp % 100}/100 XP</span>
+    <progress max="100" value="${xp % 100}" style="width:100%;height:8px;accent-color:#c6f94f"></progress>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px">${badges.map(([name, icon, color, got, need]) =>
+      `<button type="button" data-tip="${got ? "Earned: " + name : need}" style="padding:10px 2px;font-size:.68rem;border-radius:14px;opacity:${got ? 1 : .35}"><i class="${icon}" style="display:block;font-size:1.5rem;color:${color};margin-bottom:6px"></i>${name}</button>`).join("")}</div>
+    <small style="display:block;margin-top:10px;color:#a9a9bd">Tap a badge to see how to earn it.</small>`;
+  box.onclick = e => { const b = e.target.closest("button"); if (b) box.querySelector("small").textContent = b.dataset.tip; };
+  const home = document.getElementById("home");
+  home?.insertBefore(box, home.querySelector("#resume"));
+})();
