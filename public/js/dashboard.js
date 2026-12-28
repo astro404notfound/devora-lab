@@ -116,7 +116,7 @@ $("out").onclick = async () => { if (db) await db.auth.signOut(); toLogin(); };
   try { p = JSON.parse(localStorage.getItem("devora_progress")) || {}; } catch (e) {}
   const lessons = Object.values(p.done || {}).reduce((n, a) => n + a.length, 0);
   const line = document.createElement("small");
-  line.textContent = "⚡ " + (lessons * 20 + (p.xp || 0)) + " XP · " + lessons + " lessons done";
+  line.textContent = "" + (lessons * 20 + (p.xp || 0)) + " XP · " + lessons + " lessons done";
   document.getElementById("card")?.append(line);
 })();
 
@@ -131,7 +131,7 @@ $("out").onclick = async () => { if (db) await db.auth.signOut(); toLogin(); };
   while (days.has(ago(i++))) streak++;
   const row = document.createElement("div");
   row.style.cssText = "display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0";
-  row.innerHTML = [["⚡ XP", lessons * 20 + (p.xp || 0)], ["🔥 Streak", streak], ["📘 Done", lessons]]
+  row.innerHTML = [[`<i class="fa-solid fa-bolt" style="color:#c6f94f"></i> XP`, lessons * 20 + (p.xp || 0)], [`<i class="fa-solid fa-fire" style="color:#f97316"></i> Streak`, streak], [`<i class="fa-solid fa-circle-check" style="color:#8b5cf6"></i> Done`, lessons]]
     .map(([name, value]) => `<div style="background:#12121d;border:1px solid #27273a;border-radius:16px;padding:12px;text-align:center">${name}<strong style="display:block;font-size:1.6rem">${value}</strong></div>`).join("");
   const home = document.getElementById("home");
   home?.insertBefore(row, home.querySelector("#resume"));
