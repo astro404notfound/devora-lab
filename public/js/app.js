@@ -93,14 +93,14 @@
 // AI code help
 (() => {
   const code = document.getElementById("code"), run = document.getElementById("run"), out = document.getElementById("out");
-  if (!code || !run || !window.supabase || typeof SUPABASE_URL !== "string") return;
+  if (window.aiHelpOn || !code || !run || !window.supabase || typeof SUPABASE_URL !== "string") return;
   const storage = {
     getItem: k => sessionStorage.getItem(k) || localStorage.getItem(k),
     setItem: (k, v) => (localStorage.getItem("remember") === "no" ? sessionStorage : localStorage).setItem(k, v),
     removeItem: k => { localStorage.removeItem(k); sessionStorage.removeItem(k); }
   };
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storage } });
-  const btn = document.createElement("button"), box = document.createElement("div");
+  window.aiHelpOn = true; const btn = document.createElement("button"), box = document.createElement("div");
   btn.type = "button"; box.id = "ai-help"; box.id = "ai-help";
   btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> AI help';
   box.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;background:#1a1a2e;border:1px solid #8b5cf6;border-radius:14px;padding:14px;margin:10px 0";
@@ -134,14 +134,14 @@
 // AI code help
 (() => {
   const code = document.getElementById("code"), run = document.getElementById("run"), out = document.getElementById("out");
-  if (!code || !run || !window.supabase || typeof SUPABASE_URL !== "string") return;
+  if (window.aiHelpOn || !code || !run || !window.supabase || typeof SUPABASE_URL !== "string") return;
   const storage = {
     getItem: k => sessionStorage.getItem(k) || localStorage.getItem(k),
     setItem: (k, v) => (localStorage.getItem("remember") === "no" ? sessionStorage : localStorage).setItem(k, v),
     removeItem: k => { localStorage.removeItem(k); sessionStorage.removeItem(k); }
   };
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storage } });
-  const btn = document.createElement("button"), box = document.createElement("div");
+  window.aiHelpOn = true; const btn = document.createElement("button"), box = document.createElement("div");
   btn.type = "button"; box.id = "ai-help"; box.id = "ai-help";
   btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> AI help';
   box.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;background:#1a1a2e;border:1px solid #8b5cf6;border-radius:14px;padding:14px;margin:10px 0";
