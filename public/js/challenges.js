@@ -60,3 +60,29 @@ if (/^#[0-4]$/.test(location.hash)) {
   });
   watcher.observe(document.getElementById("list"), { childList: true });
 }
+
+// Animated replies
+(() => {
+  const msg = document.getElementById("msg");
+  const hint = () => {
+    const c = C[cur], code = document.getElementById("code").value;
+    if (c.type === "css") return /\{[^}]*\}/.test(code) ? `Check the spelling of ${c.property} and the value in the task.` : `A CSS rule needs curly braces: ${c.selector} { ${c.property}: value; }`;
+    if (c.type === "html") return `Use <${c.selector}>your text</${c.selector}> and match the text exactly.`;
+    if (c.type === "js") return "Print with console.log(...) and match the task exactly.";
+    if (c.type === "python") return `Type only the output. It has ${c.answer.trim().split("\n").length} line(s), and capitals matter.`;
+    return `The command starts with "${c.answer.trim().split(" ")[0]}".`;
+  };
+  new MutationObserver(() => {
+    const text = msg.textContent;
+    if (msg.querySelector(".res") || !/^(Passed|Not yet)/.test(text)) return;
+    const ok = text.startsWith("Passed");
+    const box = document.createElement("div"), icon = document.createElement("i"), title = document.createElement("b"), info = document.createElement("div");
+    box.className = "res " + (ok ? "win" : "miss");
+    icon.className = "fa-solid " + (ok ? "fa-trophy" : "fa-lightbulb");
+    title.textContent = ok ? "Challenge passed! +20 XP" : "Almost there!";
+    info.textContent = ok ? "Great work. Try the next one." : "Hint: " + hint() + (text.includes("Your output") ? "\n" + text.slice(text.indexOf("Your output")) : "");
+    box.append(icon, title, info);
+    msg.replaceChildren(box);
+    msg.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }).observe(msg, { childList: true });
+})();
