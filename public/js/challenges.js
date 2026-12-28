@@ -22,7 +22,7 @@ const clean=t=>t.trim().replace(/\r/g,"").replace(/[ \t]+/g," ").replace(/'/g,'"
 async function judge(c,code){
   if(c.type==="js"){const want=await runJs(c.solution),got=await runJs(code);return[!got.err&&!want.err&&got.out.trim()===want.out.trim(),got.err||"Your output: "+(got.out||"(nothing)")]}
   if(c.type==="python"||c.type==="command")return[clean(code)===clean(c.answer),""];
-  if(c.type==="html")return[await runPage(code,d=>{const e=d.body.querySelector(c.selector);return e&&(e.textContent.trim()||e.matches("input,img,select,textarea"))}),""];
+  if(c.type==="html")return[await runPage(code,d=>{const e=d.body.querySelector(c.selector);return e&&(c.text?e.textContent.trim()===c.text.trim():e.textContent.trim())}),""];
   return[await runPage(code,(d,w)=>{const e=d.querySelector(c.selector);if(!e)return false;
     const got=w.getComputedStyle(e).getPropertyValue(c.property),probe=e.cloneNode(true);
     probe.style.setProperty(c.property,c.value);e.after(probe);

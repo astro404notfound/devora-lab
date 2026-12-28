@@ -1,6 +1,6 @@
 const json = (b, status = 200) => Response.json(b, { status });
 const TYPES = ["html", "css", "js", "python", "command"];
-const need = { html: ["selector"], css: ["starter", "selector", "property", "value"], js: ["solution"], python: ["starter", "answer"], command: ["answer"] };
+const need = { html: ["selector", "text"], css: ["starter", "selector", "property", "value"], js: ["solution"], python: ["starter", "answer"], command: ["answer"] };
 function tidy(list) {
   if (!Array.isArray(list)) return "no list";
   const out = [];
@@ -39,7 +39,7 @@ export async function onRequestPost({ request, env }) {
       reasoning_effort: "low",
       response_format: { type: "json_object" },
       messages: [{ role: "user", content: `Write 5 beginner coding challenges for ${today.day}. Reply only as JSON {"items":[...]} with exactly these, in this order, each with "type", "title" and "task":
-1 {"type":"html","selector": a CSS selector that must match an element with text or an input after the student solves it}
+1 {"type":"html","selector": a simple tag selector such as p or h2,"text": the exact text it must contain} (the task must name the tag and the exact text, and never mention selectors)
 2 {"type":"css","starter": HTML with an empty <style></style> and the element,"selector","property","value"} (one simple property; the task states the exact value)
 3 {"type":"js","solution": short JavaScript that prints the expected result with console.log; no DOM, network or randomness} (the task states exactly what to print)
 4 {"type":"python","starter": short Python code, "answer": its exact printed output} (the task asks to type the output)
