@@ -183,7 +183,7 @@ $("out").onclick = async () => { if (db) await db.auth.signOut(); toLogin(); };
   const box = document.createElement("div");
   box.style.cssText = "background:linear-gradient(150deg,#26330d,#12121d 70%);border:1px solid #c6f94f;border-radius:18px;padding:16px;margin:14px 0";
   box.innerHTML = '<a href="challenges.html" style="display:flex;justify-content:space-between;font-weight:800"><span><i class="fa-solid fa-trophy" style="color:#c6f94f"></i> Daily Challenges</span><span>See all <i class="fa-solid fa-arrow-right"></i></span></a><div>Loading…</div>';
-  home.querySelector("h1, p")?.after(box);
+  document.getElementById("challenge-box")?.remove(); box.id = "challenge-box"; home.append(box);
   home.querySelector('a.next[href="challenges.html"]')?.remove();
   const list = box.lastElementChild;
   try {
@@ -214,7 +214,7 @@ $("out").onclick = async () => { if (db) await db.auth.signOut(); toLogin(); };
   const box = document.createElement("div");
   box.style.cssText = "background:linear-gradient(150deg,#26330d,#12121d 70%);border:1px solid #c6f94f;border-radius:18px;padding:16px;margin:14px 0";
   box.innerHTML = '<a href="challenges.html" style="display:flex;justify-content:space-between;font-weight:800"><span><i class="fa-solid fa-trophy" style="color:#c6f94f"></i> Daily Challenges</span><span>See all <i class="fa-solid fa-arrow-right"></i></span></a><div>Loading…</div>';
-  home.querySelector("h1, p")?.after(box);
+  document.getElementById("challenge-box")?.remove(); box.id = "challenge-box"; home.append(box);
   home.querySelector('a.next[href="challenges.html"]')?.remove();
   const list = box.lastElementChild;
   try {
