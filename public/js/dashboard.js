@@ -119,3 +119,20 @@ $("out").onclick = async () => { if (db) await db.auth.signOut(); toLogin(); };
   line.textContent = "⚡ " + (lessons * 20 + (p.xp || 0)) + " XP · " + lessons + " lessons done";
   document.getElementById("card")?.append(line);
 })();
+
+// Stats on Home
+(() => {
+  let p = {};
+  try { p = JSON.parse(localStorage.getItem("devora_progress")) || {}; } catch (e) {}
+  const lessons = Object.values(p.done || {}).reduce((n, a) => n + a.length, 0);
+  const days = new Set(p.days || []);
+  const ago = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toDateString(); };
+  let streak = 0, i = days.has(ago(0)) ? 0 : 1;
+  while (days.has(ago(i++))) streak++;
+  const row = document.createElement("div");
+  row.style.cssText = "display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0";
+  row.innerHTML = [["⚡ XP", lessons * 20 + (p.xp || 0)], ["🔥 Streak", streak], ["📘 Done", lessons]]
+    .map(([name, value]) => `<div style="background:#12121d;border:1px solid #27273a;border-radius:16px;padding:12px;text-align:center">${name}<strong style="display:block;font-size:1.6rem">${value}</strong></div>`).join("");
+  const home = document.getElementById("home");
+  home?.insertBefore(row, home.querySelector("#resume"));
+})();
