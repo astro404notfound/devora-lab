@@ -34,7 +34,7 @@ const faq = [
   ["Where are the lessons?", "lesson course learn html css javascript python bash git deploy", "Tap “Lessons” in the bottom bar and pick a topic."],
   ["My progress is missing", "progress missing lost phone saved", "Progress is saved on this device only. Another phone or cleared browser data starts fresh."],
   ["Is it free?", "free price pay cost money", "Yes, Devora Lab is free."],
-  ["Quiz and Tutor", "quiz tutor ai test question chat", "Use the Quiz and Tutor buttons in the bottom bar. These are still being built."],
+  ["Quiz and Tutor", "quiz tutor ai test question chat", "Use the Quiz and Tutor buttons in the bottom bar. You get 10 tutor messages a day and 5 quizzes per topic."],
   ["Delete my account", "delete remove account data privacy", "Email devora.lab.support@gmail.com from the address on your account."]
 ];
 function bubble(text, mine) {
@@ -109,3 +109,13 @@ else db.auth.getSession().then(({ data: { session } }) => {
   $("pmail").textContent = u.email;
 });
 $("out").onclick = async () => { if (db) await db.auth.signOut(); toLogin(); };
+
+// XP in the profile popup
+(() => {
+  let p = {};
+  try { p = JSON.parse(localStorage.getItem("devora_progress")) || {}; } catch (e) {}
+  const lessons = Object.values(p.done || {}).reduce((n, a) => n + a.length, 0);
+  const line = document.createElement("small");
+  line.textContent = "⚡ " + (lessons * 20 + (p.xp || 0)) + " XP · " + lessons + " lessons done";
+  document.getElementById("card")?.append(line);
+})();
