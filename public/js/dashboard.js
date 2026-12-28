@@ -32,7 +32,7 @@ const faq = [
   ["I can’t log in", "login log signin cannot wrong error", "Check your email and password, and confirm your email first. You can also reset your password."],
   ["Sign out", "sign out logout leave exit", "Tap the arrow icon at the top right."],
   ["Where are the lessons?", "lesson course learn html css javascript python bash git deploy", "Tap “Lessons” in the bottom bar and pick a topic."],
-  ["My progress is missing", "progress missing lost phone saved", "Progress is saved on this device only. Another phone or cleared browser data starts fresh."],
+  ["My progress is missing", "progress missing lost phone saved", "Progress is saved to your account. Log in and open the app while online to sync it."],
   ["Is it free?", "free price pay cost money", "Yes, Devora Lab is free."],
   ["Quiz and Tutor", "quiz tutor ai test question chat", "Use the Quiz and Tutor buttons in the bottom bar. You get 10 tutor messages a day and 5 quizzes per topic."],
   ["Delete my account", "delete remove account data privacy", "Email devora.lab.support@gmail.com from the address on your account."]

@@ -52,3 +52,40 @@
   addEventListener("popstate", guard);
   guard();
 })();
+
+// Cloud progress
+(async () => {
+  if (!window.supabase || typeof SUPABASE_URL !== "string") return;
+  const storage = {
+    getItem: k => sessionStorage.getItem(k) || localStorage.getItem(k),
+    setItem: (k, v) => (localStorage.getItem("remember") === "no" ? sessionStorage : localStorage).setItem(k, v),
+    removeItem: k => { localStorage.removeItem(k); sessionStorage.removeItem(k); }
+  };
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storage } });
+  const user = (await db.auth.getSession()).data.session?.user;
+  if (!user) return;
+  const KEY = "devora_progress";
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  const merge = (a, b) => {
+    const union = (x = [], y = []) => [...new Set([...x, ...y])].sort();
+    const done = {};
+    union(Object.keys(a.done || {}), Object.keys(b.done || {})).forEach(k => done[k] = union(a.done?.[k], b.done?.[k]));
+    return { done, days: union(a.days, b.days), xp: Math.max(a.xp || 0, b.xp || 0) };
+  };
+  const { data, error } = await db.from("progress").select("data").maybeSingle();
+  if (error) return console.log(error.message);
+  const owner = localStorage.getItem("devora_owner");
+  const local = owner && owner !== user.id ? {} : read();
+  const merged = merge(local, data?.data || {});
+  const changed = JSON.stringify(merge(read(), {})) !== JSON.stringify(merged);
+  const set = Storage.prototype.setItem;
+  set.call(localStorage, "devora_owner", user.id);
+  set.call(localStorage, KEY, JSON.stringify(merged));
+  const push = () => db.from("progress").upsert({ user_id: user.id, data: read() }).then(({ error }) => error && console.log(error.message));
+  Storage.prototype.setItem = function (k, v) {
+    set.call(this, k, v);
+    if (this === localStorage && k === KEY) push();
+  };
+  await push();
+  if (changed && /\/dashboard(\.html)?$/.test(location.pathname)) location.reload();
+})();
