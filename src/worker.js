@@ -1,7 +1,8 @@
 import { onRequestPost as tutor } from "../functions/api/tutor.js";
 import { onRequestPost as quiz } from "../functions/api/quiz.js";
+import { onRequestPost as challenges } from "../functions/api/challenges.js";
 
-const routes = { "/api/tutor": tutor, "/api/quiz": quiz };
+const routes = { "/api/tutor": tutor, "/api/quiz": quiz, "/api/challenges": challenges };
 
 export default {
   fetch(request, env) {

@@ -165,3 +165,13 @@ $("out").onclick = async () => { if (db) await db.auth.signOut(); toLogin(); };
   const home = document.getElementById("home");
   home?.insertBefore(box, home.querySelector("#resume"));
 })();
+
+// Daily challenges card
+(() => {
+  const a = document.createElement("a");
+  a.href = "challenges.html";
+  a.className = "next";
+  a.innerHTML = '<i class="fa-solid fa-trophy"></i><span><small>DAILY CHALLENGES</small><b>5 new ones every day</b></span>';
+  const home = document.getElementById("home");
+  home?.insertBefore(a, home.querySelector("#resume"));
+})();
