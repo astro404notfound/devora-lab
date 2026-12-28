@@ -15,4 +15,3 @@ body.has-tabs { padding-bottom: calc(100px + env(safe-area-inset-bottom)) !impor
 #ask { border: 1px solid #8b5cf6; }
 
 /* The bottom menu already has Tutor */
-body.has-tabs a[href^="tutor.html?q"] { display: none !important; }
