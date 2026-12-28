@@ -146,3 +146,16 @@ async function syncCredits() {
 syncCredits();
 $("form").addEventListener("submit", () => setTimeout(syncCredits, 5000));
 document.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => setTimeout(syncCredits, 5000)));
+
+// Keep the chat box above the keyboard
+(() => {
+  const view = window.visualViewport;
+  if (!view) return;
+  const fit = () => {
+    document.documentElement.style.setProperty("--app-h", view.height + "px");
+    scrollTo(0, 0);
+    $("log").scrollTop = $("log").scrollHeight;
+  };
+  view.addEventListener("resize", fit);
+  fit();
+})();
