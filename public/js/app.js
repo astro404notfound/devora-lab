@@ -171,3 +171,28 @@
     btn.disabled = false;
   };
 })();
+
+// Make sure the formatter is loaded
+if (document.getElementById("more") || document.getElementById("log")) {
+  if (!document.querySelector('script[src*="format.js"]')) {
+    const s = document.createElement("script"); s.src = "/js/format.js?v=2"; document.body.append(s);
+    const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "/css/format.css?v=2"; document.head.append(c);
+  }
+}
+
+// Proper icons on lesson buttons
+(() => {
+  const icons = { tweak: "fa-wand-magic-sparkles", ask: "fa-comments", run: "fa-play", done: "fa-circle-check" };
+  Object.entries(icons).forEach(([id, icon]) => {
+    const b = document.getElementById(id);
+    if (!b) return;
+    const draw = () => {
+      if (b.querySelector("i")) return;
+      const i = document.createElement("i");
+      i.className = "fa-solid " + icon;
+      b.replaceChildren(i, " " + b.textContent.replace(/^[^A-Za-z]+/, ""));
+    };
+    new MutationObserver(draw).observe(b, { childList: true });
+    draw();
+  });
+})();

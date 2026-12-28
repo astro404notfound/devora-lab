@@ -10,3 +10,6 @@ body.has-tabs { padding-bottom: calc(100px + env(safe-area-inset-bottom)) !impor
 #tabs-app a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 0; font: 700 .75rem system-ui, sans-serif; color: #a9a9bd; text-decoration: none; }
 #tabs-app i { font-size: 1.2rem; }
 #tabs-app a.on { color: #c6f94f; }
+
+#tweak, #ask { display: flex !important; justify-content: center; align-items: center; gap: 8px; width: 100%; margin: 8px 0; padding: 15px; border-radius: 16px; }
+#ask { border: 1px solid #8b5cf6; }
