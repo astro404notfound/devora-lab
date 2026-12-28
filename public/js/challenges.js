@@ -51,3 +51,12 @@ async function load(){
   }catch(e){$("count").textContent=e.message}
 }
 timer();setInterval(timer,60000);load();
+
+// Open the challenge that was tapped on Home
+if (/^#[0-4]$/.test(location.hash)) {
+  const watcher = new MutationObserver(() => {
+    const b = document.querySelector(`#list button[data-i="${location.hash[1]}"]`);
+    if (b) { watcher.disconnect(); b.click(); }
+  });
+  watcher.observe(document.getElementById("list"), { childList: true });
+}

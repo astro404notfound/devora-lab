@@ -175,3 +175,65 @@ $("out").onclick = async () => { if (db) await db.auth.signOut(); toLogin(); };
   const home = document.getElementById("home");
   home?.insertBefore(a, home.querySelector("#resume"));
 })();
+
+// Today's challenges on Home
+(async () => {
+  const home = document.getElementById("home");
+  if (!home || !db) return;
+  const box = document.createElement("div");
+  box.style.cssText = "background:linear-gradient(150deg,#26330d,#12121d 70%);border:1px solid #c6f94f;border-radius:18px;padding:16px;margin:14px 0";
+  box.innerHTML = '<a href="challenges.html" style="display:flex;justify-content:space-between;font-weight:800"><span><i class="fa-solid fa-trophy" style="color:#c6f94f"></i> Daily Challenges</span><span>See all <i class="fa-solid fa-arrow-right"></i></span></a><div>Loading…</div>';
+  home.querySelector("h1, p")?.after(box);
+  home.querySelector('a.next[href="challenges.html"]')?.remove();
+  const list = box.lastElementChild;
+  try {
+    const session = (await db.auth.getSession()).data.session;
+    if (!session) return;
+    const res = await fetch("/api/challenges", { method: "POST", headers: { Authorization: "Bearer " + session.access_token } });
+    if (!res.ok) throw new Error();
+    const { day, items } = await res.json();
+    let done = [];
+    try { done = JSON.parse(localStorage.getItem("devora_progress")).done.challenge || []; } catch (e) {}
+    list.textContent = "";
+    items.forEach((c, i) => {
+      const a = document.createElement("a"), tick = document.createElement("i");
+      a.href = "challenges.html#" + i;
+      a.style.cssText = "display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #ffffff1f;margin-top:6px";
+      tick.className = done.includes(Date.parse(day) / 864e5 * 10 + i) ? "fa-solid fa-circle-check" : "fa-regular fa-circle";
+      tick.style.color = "#c6f94f";
+      a.append(tick, c.title);
+      list.append(a);
+    });
+  } catch (e) { list.textContent = "Couldn’t load today’s challenges. Tap See all to retry."; }
+})();
+
+// Today's challenges on Home
+(async () => {
+  const home = document.getElementById("home");
+  if (!home || !db) return;
+  const box = document.createElement("div");
+  box.style.cssText = "background:linear-gradient(150deg,#26330d,#12121d 70%);border:1px solid #c6f94f;border-radius:18px;padding:16px;margin:14px 0";
+  box.innerHTML = '<a href="challenges.html" style="display:flex;justify-content:space-between;font-weight:800"><span><i class="fa-solid fa-trophy" style="color:#c6f94f"></i> Daily Challenges</span><span>See all <i class="fa-solid fa-arrow-right"></i></span></a><div>Loading…</div>';
+  home.querySelector("h1, p")?.after(box);
+  home.querySelector('a.next[href="challenges.html"]')?.remove();
+  const list = box.lastElementChild;
+  try {
+    const session = (await db.auth.getSession()).data.session;
+    if (!session) return;
+    const res = await fetch("/api/challenges", { method: "POST", headers: { Authorization: "Bearer " + session.access_token } });
+    if (!res.ok) throw new Error();
+    const { day, items } = await res.json();
+    let done = [];
+    try { done = JSON.parse(localStorage.getItem("devora_progress")).done.challenge || []; } catch (e) {}
+    list.textContent = "";
+    items.forEach((c, i) => {
+      const a = document.createElement("a"), tick = document.createElement("i");
+      a.href = "challenges.html#" + i;
+      a.style.cssText = "display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #ffffff1f;margin-top:6px";
+      tick.className = done.includes(Date.parse(day) / 864e5 * 10 + i) ? "fa-solid fa-circle-check" : "fa-regular fa-circle";
+      tick.style.color = "#c6f94f";
+      a.append(tick, c.title);
+      list.append(a);
+    });
+  } catch (e) { list.textContent = "Couldn’t load today’s challenges. Tap See all to retry."; }
+})();
