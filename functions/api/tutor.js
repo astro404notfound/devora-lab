@@ -28,7 +28,7 @@ export async function onRequestPost({ request, env }) {
       generationConfig: { maxOutputTokens: 2000, responseMimeType: "application/json" }
     })
   });
-  if (!res.ok) { console.error(res.status, await res.text()); return json({ error: "AI unavailable" }, 502); }
+  if (!res.ok) { const why = await res.text(); console.error(res.status, why); return json({ error: "AI " + res.status + ": " + (why.match(/"message": *"([^"]*)"/)?.[1] || "unavailable").slice(0, 160) }, 502); }
   const out = await res.json();
   const text = (out.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
   if (!text) return json({ error: "No answer" }, 502);
