@@ -22,7 +22,7 @@ let chats = load("devora_chats", []), chat = null, busy = false;
 const used = () => { const u = load("devora_credits", {}); return u.day === today() ? u.n : 0; };
 function credits() {
   const left = Math.max(0, LIMIT - used());
-  $("left").textContent = `⚡ ${left} of ${LIMIT} questions left · resets 6am`;
+  $("left").textContent = `⚡ ${left} of ${LIMIT} requests left · resets 6am`;
   $("bar").value = left;
 }
 function el(tag, cls, text) {
@@ -85,9 +85,45 @@ function history_() {
   if (!chats.length) { d.append(el("p", "", "No chats yet.")); return; }
 }
 const sample = 'Here is a simple web page:\n```html\n<h1>Hello!</h1>\n<p>My first page.</p>\n<button onclick="this.textContent=\'It works!\'">Tap me</button>\n```\nTap Run to see it.';
-async function ask(message) {
+// Cost of a message: 0 free, 1 normal, 2 detailed, 3 big build
+function costOf(text) {
+  const t = String(text).trim();
+  if (/^(hi+|hey+|hello+|yo|thanks?|thank you|ok(ay)?|cool|nice|bye|good (morning|afternoon|evening|night))( there| bro| tutor)?[\s!.,]*$/i.test(t)) return 0;
+  const build = !/^(how|what|why|explain)\b/i.test(t) && /\b(build|create|make|design|code)\b[^.?!\n]{0,60}\b(website|site|portfolio|app|game|dashboard|landing page|web page|project)\b/i.test(t);
+  const idea = t.length < 300 && !/\b(what|how|why|explain|is|does)\b/i.test(t) && /\b(portfolio|website|landing page|web ?app|dashboard|game)\b/i.test(t);
+  if (build || idea) return 3;
+  if (t.length > 900 || /\b(in detail|step by step|full explanation)\b/i.test(t)) return 2;
+  return 1;
+}
+
+function confirmCost(message, cost, left) {
+  document.getElementById("cost")?.remove();
+  const card = el("div", "msg bot-msg", `This request uses ${cost} of your ${left} remaining free requests.`);
+  card.id = "cost";
+  const row = el("div", "cost-row"), yes = el("button", "yes", "Send"), no = el("button", "", "Cancel");
+  yes.type = no.type = "button";
+  yes.onclick = () => { card.remove(); ask(message, true); };
+  no.onclick = () => card.remove();
+  row.append(yes, no);
+  card.append(row);
+  $("welcome").hidden = true;
+  $("log").append(card);
+  card.scrollIntoView({ block: "nearest" });
+}
+
+async function ask(message, approved) {
   if (!message || busy) return;
-  if (used() >= LIMIT) { add("You’ve used today’s questions. They reset at 6am."); return; }
+  const cost = costOf(message), left = Math.max(0, LIMIT - used());
+  document.getElementById("cost")?.remove();
+  if (cost === 0) {
+    $("welcome").hidden = true;
+    $("q").value = "";
+    add(message, true);
+    add("Hi! 👋 Ask me any coding question. Greetings are free.");
+    return;
+  }
+  if (cost > left) { $("welcome").hidden = true; add(`This needs ${cost} requests, but you have ${left}. They reset at 6am.`); return; }
+  if (cost > 1 && !approved) return confirmCost(message, cost, left);
   busy = true;
   $("send").disabled = true;
   if (!chat) { chat = { title: message.slice(0, 30), msgs: [] }; chats.unshift(chat); }
@@ -113,7 +149,7 @@ async function ask(message) {
     if (answer.title && chat.msgs.length === 1) $("title").textContent = chat.title = answer.title;
     chat.msgs.push({ mine: false, text: answer.reply });
     add(answer.reply);
-    save("devora_credits", { day: today(), n: answer.remaining >= 0 ? LIMIT - answer.remaining : used() + 1 });
+    save("devora_credits", { day: today(), n: answer.remaining >= 0 ? LIMIT - answer.remaining : used() + cost });
     chats = chats.slice(0, 20);
     save("devora_chats", chats);
   } catch (e) {

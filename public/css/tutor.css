@@ -31,3 +31,7 @@ body { position: fixed; top: 0; left: 0; right: 0; height: var(--app-h, 100dvh);
 header, #credit, form { flex-shrink: 0; }
 main { min-height: 0; overscroll-behavior: contain; }
 form { margin-bottom: calc(10px + env(safe-area-inset-bottom)); }
+
+.cost-row { display: flex; gap: 8px; margin-top: 10px; }
+.cost-row button { flex: 1; padding: 10px; border-radius: 12px; border: 1px solid #38325c; font-weight: 700; }
+.cost-row .yes { background: #c6f94f; color: #08080f; border: 0; }
