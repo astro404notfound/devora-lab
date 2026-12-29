@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Settings | Devora Lab</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../css/settings.css">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="manifest" href="/manifest.json"></head><body>
+<a class="back" href="dashboard.html"><i class="fa-solid fa-arrow-left"></i> Home</a>
+<div class="me"><div id="av">B</div><h1 id="nm">Builder</h1><small id="mail"></small></div>
+<h2>PROFILE</h2><div class="group">
+<button class="row" data-a="name"><i class="fa-solid fa-user-pen"></i><span>Display name</span><em>Change</em></button>
+<button class="row" data-a="pass"><i class="fa-solid fa-key"></i><span>Change password</span><i class="fa-solid fa-chevron-right"></i></button></div>
+<h2>APP</h2><div class="group"><button class="row" data-a="vib"><i class="fa-solid fa-mobile-screen-button"></i><span>Vibration</span><em id="vib">On</em></button></div>
+<h2>DATA</h2><div class="group">
+<button class="row" data-a="chats"><i class="fa-solid fa-comments"></i><span>Clear tutor chats</span></button>
+<button class="row danger" data-a="reset"><i class="fa-solid fa-rotate-left"></i><span>Reset my progress</span></button></div>
+<h2>ABOUT</h2><div class="group">
+<a class="row" href="privacy.html"><i class="fa-solid fa-shield-halved"></i><span>Privacy Policy</span></a>
+<a class="row" href="dashboard.html#terms"><i class="fa-solid fa-file-contract"></i><span>Terms</span></a>
+<a class="row" href="dashboard.html#support"><i class="fa-solid fa-life-ring"></i><span>Help &amp; Support</span></a>
+<div class="row"><i class="fa-solid fa-circle-info"></i><span>Version</span><em>1.0</em></div></div>
+<h2>ACCOUNT</h2><div class="group">
+<button class="row" data-a="out"><i class="fa-solid fa-right-from-bracket"></i><span>Sign out</span></button>
+<a class="row danger" href="mailto:devora.lab.support@gmail.com?subject=Delete%20my%20account"><i class="fa-solid fa-user-xmark"></i><span>Request account deletion</span></a></div>
+<form id="edit" hidden><input id="val" required aria-label="New value"><button class="ok">Save</button><button type="button" id="no">Cancel</button></form>
+<p id="msg" role="status" hidden></p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/settings.js"></script>
+<script src="/js/haptics.js"></script>
+</body></html>

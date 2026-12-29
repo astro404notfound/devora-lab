@@ -31,6 +31,5 @@
     const draw = () => a.innerHTML = `<i class="fa-solid fa-mobile-screen-button"></i>Vibration: ${on() ? "On" : "Off"}`;
     a.onclick = e => { e.stopPropagation(); localStorage.setItem("devora_vibrate", on() ? "off" : "on"); draw(); buzz("done"); };
     draw();
-    menu.append(a);
   }
 })();
