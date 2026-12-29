@@ -15,3 +15,14 @@ body.has-tabs { padding-bottom: calc(100px + env(safe-area-inset-bottom)) !impor
 #ask { border: 1px solid #8b5cf6; }
 
 /* The bottom menu already has Tutor */
+
+/* Matching back buttons */
+a[href^="dashboard.html"]:not(nav a), #back, .bar a, body > a[href="login.html"] {
+  display: inline-flex !important; align-items: center; gap: 8px; width: auto;
+  margin: 0 0 8px; padding: 10px 16px !important;
+  border: 1px solid #38325c !important; border-radius: 30px !important;
+  background: #12121d !important; color: #f5f5fa !important;
+  font: 700 15px/1.2 system-ui, sans-serif !important; text-decoration: none; cursor: pointer;
+}
+a[href^="dashboard.html"]:not(nav a):active, #back:active, .bar a:active { background: #c6f94f !important; color: #08080f !important; }
+header a[href^="dashboard.html"], .bar a { margin: 0; }
