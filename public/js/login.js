@@ -77,3 +77,15 @@ $("form").onsubmit = async e => {
   else if (mode === "signup" && !data.session) say("Check your email to confirm your account.");
   else if (mode === "reset") location.replace(next);
 };
+
+// Google coming soon
+window.addEventListener("click", e => {
+  if (!e.target.closest('[data-p="google"]')) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const box = document.createElement("div");
+  box.style.cssText = "position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:#000c";
+  box.innerHTML = '<div style="width:100%;max-width:340px;padding:28px 22px;border-radius:22px;text-align:center;background:#15132a;border:1px solid #8b5cf6"><i class="fa-brands fa-google" style="font-size:2.6rem;color:#c6f94f"></i><h2>Coming soon</h2><p style="color:#a9a9bd">Google sign-in isn’t ready yet. Please use email or GitHub.</p><button type="button" style="width:100%;background:#c6f94f;color:#08080f;border:0">Got it</button></div>';
+  box.querySelector("button").onclick = () => box.remove();
+  document.body.append(box);
+}, true);
