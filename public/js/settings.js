@@ -61,6 +61,6 @@ document.querySelectorAll("[data-a]").forEach(b => b.onclick = async () => {
     return say("Progress reset.");
   }
   await db.auth.signOut();
-  ["devora_progress", "devora_owner", "devora_chats", "devora_credits", "devora_projects"].forEach(k => localStorage.removeItem(k));
+  ["devora_chats", "devora_credits", "devora_projects"].forEach(k => localStorage.removeItem(k));
   location.replace("login.html");
 });

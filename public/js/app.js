@@ -159,5 +159,5 @@ if (document.getElementById("more") || document.getElementById("log")) {
 // Clear private data on sign out
 document.addEventListener("click", e => {
   if (!e.target.closest("#out, #auth") || !navigator.onLine) return;
-  ["devora_progress", "devora_owner", "devora_chats", "devora_credits", "devora_projects"].forEach(k => localStorage.removeItem(k));
+  ["devora_chats", "devora_credits", "devora_projects"].forEach(k => localStorage.removeItem(k));
 }, true);
