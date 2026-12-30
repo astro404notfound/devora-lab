@@ -143,7 +143,7 @@ if (document.getElementById("more") || document.getElementById("log")) {
 (() => {
   const icons = { tweak: "fa-wand-magic-sparkles", ask: "fa-comments", run: "fa-play", done: "fa-circle-check" };
   Object.entries(icons).forEach(([id, icon]) => {
-    const b = document.getElementById(id);
+    const b = document.getElementById(id); if (b?.tagName === "FORM") return;
     if (!b) return;
     const draw = () => {
       if (b.querySelector("i")) return;
