@@ -225,3 +225,27 @@ faq.push(
   ["Settings", "settings name password vibration reset", "Open the middle menu and tap Settings."],
   ["AI request limits", "limit limits credit credits requests tutor", "Greetings are free. Questions use 1 request, detailed ones 2 and big builds 3. You get 10 a day."]
 );
+
+// Coming soon lessons
+(() => {
+  const list = document.getElementById("courses");
+  if (!list) return;
+  const head = document.createElement("h2");
+  head.textContent = "Next version";
+  head.style.cssText = "color:#a9a9bd;font-size:1rem;margin-top:26px";
+  list.append(head);
+  [["fa-brands fa-react", "React", "Build interactive interfaces."],
+   ["fa-brands fa-node-js", "Node.js", "Run JavaScript on a server."],
+   ["fa-solid fa-database", "SQL & Databases", "Store and query data."],
+   ["fa-brands fa-docker", "Docker", "Package apps in containers."],
+   ["fa-brands fa-linux", "Linux", "Go further than the terminal."],
+   ["fa-solid fa-shield-halved", "Cybersecurity", "Keep your apps safe."]
+  ].forEach(([icon, name, about]) => {
+    const card = document.createElement("div");
+    card.className = "course";
+    card.setAttribute("aria-disabled", "true");
+    card.style.cssText = "opacity:.35;filter:grayscale(1);border-style:dashed;pointer-events:none";
+    card.innerHTML = `<i class="${icon}" aria-hidden="true"></i><span style="flex:1"><b>${name}</b><small>${about} Coming soon.</small></span><i class="fa-solid fa-lock" style="font-size:1rem;width:auto"></i>`;
+    list.append(card);
+  });
+})();
