@@ -249,3 +249,13 @@ faq.push(
     list.append(card);
   });
 })();
+
+// Leaderboard card
+(() => {
+  const a = document.createElement("a");
+  a.href = "leaderboard.html";
+  a.className = "next";
+  a.innerHTML = '<i class="fa-solid fa-ranking-star"></i><span><small>LEADERBOARD</small><b>See the top learners</b></span>';
+  const home = document.getElementById("home");
+  home?.insertBefore(a, home.querySelector("#resume"));
+})();

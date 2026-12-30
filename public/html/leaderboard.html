@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Leaderboard | Devora Lab</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>body{margin:0 auto;max-width:560px;padding:16px;background:#08080f;color:#f5f5fa;font:15px/1.5 system-ui,sans-serif}[hidden]{display:none!important}
+.row{display:flex;gap:12px;align-items:center;background:#12121d;border:1px solid #27273a;border-radius:16px;padding:12px;margin:8px 0}.row span{flex:1;overflow-wrap:anywhere}.me{border-color:#c6f94f}
+input,button{font:inherit;padding:13px;border-radius:12px;border:1px solid #38325c;background:#0d0b1d;color:inherit;width:100%;box-sizing:border-box;margin:6px 0}#join button{background:#c6f94f;color:#08080f;font-weight:700}</style>
+<link rel="stylesheet" href="/css/app.css"></head><body>
+<a href="dashboard.html"><i class="fa-solid fa-arrow-left"></i> Home</a>
+<h1><i class="fa-solid fa-ranking-star" style="color:#c6f94f"></i> Leaderboard</h1>
+<form id="join"><input id="nick" minlength="2" maxlength="20" placeholder="Choose a nickname" aria-label="Nickname" required><button>Join or update</button></form>
+<button id="leave" hidden>Leave the leaderboard</button><p id="msg">Others see only your nickname, avatar and XP. Don’t use your real name.</p><div id="list"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../js/config.js"></script>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  const storage = { getItem: k => sessionStorage.getItem(k) || localStorage.getItem(k), setItem: (k, v) => (localStorage.getItem("remember") === "no" ? sessionStorage : localStorage).setItem(k, v), removeItem: k => { localStorage.removeItem(k); sessionStorage.removeItem(k); } };
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storage } });
+  const user = (await db.auth.getSession()).data.session?.user;
+  if (!user) return location.replace("login.html");
+  let p = {};
+  try { p = JSON.parse(localStorage.getItem("devora_progress")) || {}; } catch (e) {}
+  const xp = Object.values(p.done || {}).reduce((n, a) => n + a.length, 0) * 20 + (p.xp || 0);
+  const mine = () => db.from("leaderboard").select("nickname,xp").eq("user_id", user.id).maybeSingle();
+  const save = nickname => db.from("leaderboard").upsert({ user_id: user.id, nickname, xp, avatar: user.user_metadata.avatar || "" });
+  async function load() {
+    const me = (await mine()).data;
+    $("leave").hidden = !me;
+    if (me) $("nick").value = me.nickname;
+    const { data, error } = await db.from("leaderboard").select("user_id,nickname,avatar,xp").order("xp", { ascending: false }).limit(50);
+    if (error) return $("msg").textContent = "Couldn’t load the leaderboard.";
+    $("list").textContent = data.length ? "" : "Nobody yet. Be the first!";
+    data.forEach((r, i) => {
+      const row = document.createElement("div"), rank = document.createElement("b"), icon = document.createElement("i"), name = document.createElement("span"), score = document.createElement("b");
+      row.className = "row" + (r.user_id === user.id ? " me" : "");
+      rank.textContent = i + 1;
+      const a = String(r.avatar || "").split(",")[0];
+      icon.className = "fa-solid fa-" + (/^[a-z-]+$/.test(a) ? a : "user");
+      name.textContent = r.nickname;
+      score.textContent = r.xp + " XP";
+      row.append(rank, icon, name, score);
+      $("list").append(row);
+    });
+  }
+  $("join").onsubmit = async e => { e.preventDefault(); const { error } = await save($("nick").value.trim()); if (error) $("msg").textContent = "Couldn’t save. Try another nickname."; else load(); };
+  $("leave").onclick = async () => { await db.from("leaderboard").delete().eq("user_id", user.id); $("nick").value = ""; load(); };
+  const me = (await mine()).data;
+  if (me && xp > me.xp) await save(me.nickname);
+  load();
+})();
+</script></body></html>
