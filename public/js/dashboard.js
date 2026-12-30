@@ -207,3 +207,13 @@ $("out").onclick = async () => { if (db) await db.auth.signOut(); toLogin(); };
   } catch (e) { list.textContent = "Couldn’t load today’s challenges. Tap See all to retry."; }
 })();
 
+
+// My Projects card
+(() => {
+  const a = document.createElement("a");
+  a.href = "projects.html";
+  a.className = "next";
+  a.innerHTML = '<i class="fa-solid fa-folder-open"></i><span><small>MY PROJECTS</small><b>Build, save and show it</b></span>';
+  const home = document.getElementById("home");
+  home?.insertBefore(a, home.querySelector("#resume"));
+})();

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Projects | Devora Lab</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../css/projects.css">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="manifest" href="/manifest.json"></head><body>
+<a href="dashboard.html"><i class="fa-solid fa-arrow-left"></i> Home</a>
+<section id="home"><header class="hero"><i class="fa-solid fa-folder-open"></i><h1>My Projects</h1><p>Build it. Save it. Show it.</p></header>
+<button id="new" class="main wide"><i class="fa-solid fa-plus"></i> New project</button><div id="list"></div></section>
+<section id="edit" hidden>
+<div class="row"><button id="back"><i class="fa-solid fa-arrow-left"></i> Projects</button><button id="save" class="main"><i class="fa-solid fa-floppy-disk"></i> Save</button></div>
+<input id="name" class="wide" maxlength="40" aria-label="Project name">
+<div id="tabs" class="row"><button data-t="html">HTML</button><button data-t="css">CSS</button><button data-t="js">JS</button></div>
+<textarea id="code" spellcheck="false" autocapitalize="off" aria-label="Code"></textarea>
+<button id="run" class="main wide"><i class="fa-solid fa-play"></i> Run</button>
+<iframe id="out" sandbox="allow-scripts" title="Preview"></iframe>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/projects.js"></script>
+<script src="/js/haptics.js"></script>
+</body></html>
