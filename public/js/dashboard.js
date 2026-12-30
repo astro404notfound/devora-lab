@@ -259,3 +259,8 @@ faq.push(
   const home = document.getElementById("home");
   home?.insertBefore(a, home.querySelector("#resume"));
 })();
+
+// Admin account goes to the admin page
+db?.auth.getSession().then(({ data }) => {
+  if (data.session?.user.email === "admin@devora.lab") location.replace("admin.html");
+});

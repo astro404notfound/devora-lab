@@ -30,3 +30,8 @@ async function load() {
 $("find").oninput = () => [...$("users").children].forEach(r => r.hidden = !r.textContent.toLowerCase().includes($("find").value.toLowerCase()));
 $("reload").onclick = load;
 load();
+
+// Sign out
+const out = el("button", "", "Sign out");
+out.onclick = async () => { await db.auth.signOut(); location.replace("login.html"); };
+$("reload").after(out);
