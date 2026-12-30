@@ -217,3 +217,11 @@ $("out").onclick = async () => { if (db) await db.auth.signOut(); toLogin(); };
   const home = document.getElementById("home");
   home?.insertBefore(a, home.querySelector("#resume"));
 })();
+
+// Newer help answers
+faq.push(
+  ["Daily challenges", "challenge challenges daily trophy hint", "You get 5 new challenges daily at 6am. Each one you pass earns 20 XP."],
+  ["My Projects", "project projects save build", "Tap My Projects on Home to create, save and reopen your work."],
+  ["Settings", "settings name password vibration reset", "Open the middle menu and tap Settings."],
+  ["AI request limits", "limit limits credit credits requests tutor", "Greetings are free. Questions use 1 request, detailed ones 2 and big builds 3. You get 10 a day."]
+);
