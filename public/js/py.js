@@ -12,7 +12,7 @@ catch(x){postMessage({out:String(x.message||x).slice(-600)})}}`;
 let worker=null,timer;
 const stop=()=>{clearTimeout(timer);if(worker)worker.terminate();worker=null;$("run").disabled=false};
 function run(){
-  $("run").disabled=true;$("out").textContent="Loading Python… the first time needs data.";
+  $("run").disabled=true;$("out").textContent=worker?"Running…":"Loading Python…";
   if(!worker){worker=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));
     worker.onerror=()=>{stop();$("out").textContent="Couldn’t load Python. Check your internet."}}
   worker.onmessage=({data})=>{
@@ -20,7 +20,7 @@ function run(){
     else{clearTimeout(timer);$("out").textContent=data.out;$("run").disabled=false}};
   worker.postMessage($("code").value);
 }
-function openTopic(i){cur=i;const t=T[i];$("name").innerHTML=`<i class="${t[0]}"></i> Python: ${t[1]}`;$("about").textContent=t[2];$("code").value=t[3];stop();$("out").textContent="Tap Run to see the output.";
+function openTopic(i){cur=i;const t=T[i];$("name").innerHTML=`<i class="${t[0]}"></i> Python: ${t[1]}`;$("about").textContent=t[2];$("code").value=t[3];if($("run").disabled)stop();$("out").textContent="Tap Run to see the output.";
 $("tweak").textContent="✨ Tweak more on "+t[1];$("ask").href="tutor.html?q="+encodeURIComponent("I have a question about Python "+t[1]);
 $("done").textContent="✓ Mark as done";$("more").hidden=true;$("list").hidden=true;$("lesson").hidden=false;scrollTo(0,0)}
 $("grid").onclick=e=>{const b=e.target.closest("button");if(b)openTopic(+b.dataset.i)};
