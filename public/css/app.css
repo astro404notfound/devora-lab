@@ -35,3 +35,6 @@ form#ask button { flex: 0 0 48px; width: 48px; height: 48px; padding: 0; border-
 
 /* Path page tutor button */
 a.btn[href^="tutor.html?q"] { display: flex !important; justify-content: center; align-items: center; gap: 8px; width: 100%; box-sizing: border-box; margin: 14px 0; padding: 15px; border: 1px solid #8b5cf6; border-radius: 16px; background: #12121d; color: #f5f5fa; font: 700 1rem system-ui, sans-serif; text-decoration: none; }
+
+/* Hide old continue card */
+#resume { display: none !important; }
