@@ -262,5 +262,10 @@ faq.push(
 
 // Admin account goes to the admin page
 db?.auth.getSession().then(({ data }) => {
-  if (data.session?.user.email === "admin@devora.lab") location.replace("admin.html");
+  if (data.session?.user.email !== "admin@devora.lab") return;
+  const key = "sb-" + new URL(SUPABASE_URL).hostname.split(".")[0] + "-auth-token";
+  sessionStorage.setItem("devora-admin", sessionStorage.getItem(key) || localStorage.getItem(key));
+  sessionStorage.removeItem(key);
+  localStorage.removeItem(key);
+  location.replace("admin.html");
 });

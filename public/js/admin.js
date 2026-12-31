@@ -4,7 +4,7 @@ const storage = {
   setItem: (k, v) => (localStorage.getItem("remember") === "no" ? sessionStorage : localStorage).setItem(k, v),
   removeItem: k => { localStorage.removeItem(k); sessionStorage.removeItem(k); }
 };
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storage } });
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storage: sessionStorage, storageKey: "devora-admin", detectSessionInUrl: false } });
 const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
 const when = t => t ? new Date(t).toLocaleString() : "never";
 async function load() {
