@@ -31,3 +31,24 @@ window.addEventListener("click", e => {
   };
   document.body.append(box);
 }, true);
+
+// Fixed report notice
+(async () => {
+  const user = (await db.auth.getSession()).data.session?.user;
+  if (!user) return;
+  const { data } = await db.from("reports").select("id,message").eq("user_id", user.id).eq("fixed", true);
+  let seen = [];
+  try { seen = JSON.parse(localStorage.getItem("devora_seen_reports")) || []; } catch (e) {}
+  const fresh = (data || []).filter(r => !seen.includes(r.id));
+  if (!fresh.length) return;
+  const box = document.createElement("div"), title = document.createElement("b"), text = document.createElement("p"), ok = document.createElement("button");
+  box.style.cssText = "position:fixed;top:14px;left:14px;right:14px;z-index:45;max-width:460px;margin:auto;padding:16px;border-radius:18px;background:#15132a;border:1px solid #c6f94f;box-shadow:0 10px 30px #000a";
+  title.innerHTML = '<i class="fa-solid fa-bell" style="color:#c6f94f"></i> Your report was marked as fixed';
+  text.textContent = fresh.map(r => "• " + r.message.slice(0, 80)).join("\n");
+  text.style.whiteSpace = "pre-wrap";
+  ok.textContent = "Got it";
+  ok.style.cssText = "width:100%;padding:11px;border:0;border-radius:12px;background:#c6f94f;color:#08080f;font-weight:700";
+  ok.onclick = () => { localStorage.setItem("devora_seen_reports", JSON.stringify([...seen, ...fresh.map(r => r.id)])); box.remove(); };
+  box.append(title, text, ok);
+  document.body.append(box);
+})();
