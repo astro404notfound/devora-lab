@@ -1,0 +1,33 @@
+// "Report a problem" opens an in-app form
+window.addEventListener("click", e => {
+  const link = e.target.closest('#menu a[href*="subject=Problem"]');
+  if (!link) return;
+  e.preventDefault();
+  document.getElementById("menu").hidden = true;
+  const field = "width:100%;box-sizing:border-box;margin:6px 0;padding:13px;border-radius:12px;border:1px solid #38325c;background:#0d0b1d;color:#f5f5fa;font:inherit";
+  const box = document.createElement("div");
+  box.style.cssText = "position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#000c";
+  box.innerHTML = `<form style="width:100%;max-width:380px;padding:20px;border-radius:22px;background:#15132a;border:1px solid #8b5cf6">
+    <h2 style="margin-top:0"><i class="fa-solid fa-bug" style="color:#c6f94f"></i> Report</h2>
+    <select aria-label="Type" style="${field}"><option>Bug</option><option>Idea</option><option>Other</option></select>
+    <textarea aria-label="Message" minlength="5" maxlength="1000" required placeholder="What happened? Don’t include passwords." style="${field};height:130px"></textarea>
+    <p role="status" style="color:#c4a5ff;margin:4px 0"></p>
+    <button style="${field};background:#c6f94f;color:#08080f;font-weight:700;border:0">Send</button>
+    <button type="button" style="${field};background:none">Close</button></form>`;
+  const form = box.firstElementChild, [send, close] = form.querySelectorAll("button"), status = form.querySelector("p");
+  close.onclick = () => box.remove();
+  form.onsubmit = async ev => {
+    ev.preventDefault();
+    send.disabled = true;
+    status.textContent = "Sending…";
+    const { error } = await db.from("reports").insert({
+      kind: form.querySelector("select").value,
+      message: form.querySelector("textarea").value.trim(),
+      page: (document.referrer || location.href).split("?")[0].split("#")[0].slice(0, 200),
+      device: navigator.userAgent.slice(0, 300)
+    });
+    status.textContent = !error ? "Thank you! Your report was sent." : error.message.includes("daily limit") ? "You’ve sent 5 reports today. Try tomorrow." : "Couldn’t send. Check your connection.";
+    send.disabled = !error;
+  };
+  document.body.append(box);
+}, true);
