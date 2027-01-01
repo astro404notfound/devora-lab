@@ -52,3 +52,23 @@ window.addEventListener("click", e => {
   box.append(title, text, ok);
   document.body.append(box);
 })();
+
+// Shake to report
+(() => {
+  if (!window.DeviceMotionEvent) return;
+  let last = 0, times = [];
+  const open = () => document.querySelector('#menu a[href*="subject=Problem"]')?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  function onMotion(e) {
+    const a = e.accelerationIncludingGravity;
+    if (!a) return;
+    const g = Math.hypot(a.x || 0, a.y || 0, a.z || 0), now = Date.now();
+    if (g < 28 || now - last < 400) return;
+    last = now;
+    times = [...times.filter(t => now - t < 1200), now];
+    if (times.length >= 3) { times = []; open(); }
+  }
+  if (typeof DeviceMotionEvent.requestPermission === "function") {
+    const ask = () => DeviceMotionEvent.requestPermission().then(r => { if (r === "granted") addEventListener("devicemotion", onMotion); });
+    addEventListener("click", ask, { once: true });
+  } else addEventListener("devicemotion", onMotion);
+})();
