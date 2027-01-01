@@ -38,3 +38,10 @@ a.btn[href^="tutor.html?q"] { display: flex !important; justify-content: center;
 
 /* Hide old continue card */
 #resume { display: none !important; }
+
+/* Sticky back buttons */
+body > a[href^="dashboard.html"], #back, .bar, body > a[href="login.html"] {
+  position: sticky !important;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+}
