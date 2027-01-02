@@ -18,7 +18,9 @@
   btn.type = "button";
   btn.hidden = true;
   btn.style.cssText = `display:flex;gap:8px;justify-content:center;align-items:center;width:100%;margin:14px 0;padding:14px;border-radius:16px;border:1px solid ${info.color};background:#12121d;color:#f5f5fa;font:700 1rem system-ui,sans-serif`;
-  btn.innerHTML = `<i class="fa-solid fa-award" style="color:${info.color}"></i> Get my certificate`;
+  btn.innerHTML = `<i class="fa-solid fa-award" style="color:${info.color}"></i> Certificate (coming soon)`;
+  btn.disabled = true;
+  btn.style.opacity = ".6";
   document.getElementById("count")?.after(btn);
 
   const draw = () => { btn.hidden = grid.querySelectorAll(".ok").length < info.need; };
